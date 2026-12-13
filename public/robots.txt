@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /game/
+Disallow: /continue
+Disallow: /saved-games
+Disallow: /profiles
+Disallow: /profile/
+Disallow: /history
+Disallow: /settings
+Disallow: /notifications
+
+Sitemap: /sitemap.xml
