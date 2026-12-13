@@ -1,14 +1,54 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import fs from 'node:fs';
 import path from 'node:path';
 
 const base = process.env.VITE_BASE_PATH || '/';
+const siteUrl = (process.env.VITE_SITE_URL || '').replace(/\/+$/, '');
+
+function seoSiteUrlPlugin(): Plugin {
+  return {
+    name: 'uno-clash-seo-site-url',
+    closeBundle() {
+      if (!siteUrl) return;
+      const distDir = path.resolve(__dirname, 'dist');
+      const robotsPath = path.join(distDir, 'robots.txt');
+      if (fs.existsSync(robotsPath)) {
+        const robots = fs.readFileSync(robotsPath, 'utf8').replace(
+          'Sitemap: /sitemap.xml',
+          `Sitemap: ${siteUrl}/sitemap.xml`
+        );
+        fs.writeFileSync(robotsPath, robots, 'utf8');
+      }
+      const sitemapPath = path.join(distDir, 'sitemap.xml');
+      if (fs.existsSync(sitemapPath)) {
+        const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(
+          /<loc>(\/[^<]*)<\/loc>/g,
+          (_m, p1) => `<loc>${siteUrl}${p1}</loc>`
+        );
+        fs.writeFileSync(sitemapPath, sitemap, 'utf8');
+      }
+      const htmlPath = path.join(distDir, 'index.html');
+      if (fs.existsSync(htmlPath)) {
+        const html = fs
+          .readFileSync(htmlPath, 'utf8')
+          .replace('<link rel="canonical" href="/" />', `<link rel="canonical" href="${siteUrl}/" />`)
+          .replace(
+            'content="/images/og-preview.svg"',
+            `content="${siteUrl}/images/og-preview.svg"`
+          );
+        fs.writeFileSync(htmlPath, html, 'utf8');
+      }
+    },
+  };
+}
 
 export default defineConfig({
   base,
   plugins: [
     react(),
+    seoSiteUrlPlugin(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['robots.txt', 'sitemap.xml', 'offline.html', 'icons/*.svg', 'icons/*.png', 'images/*.svg'],

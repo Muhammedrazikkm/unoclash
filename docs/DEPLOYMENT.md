@@ -10,6 +10,14 @@ npm run build
 npm run preview
 ```
 
+### Google Search / Absolute Sitemap URLs
+
+When deploying to your production domain, pass `VITE_SITE_URL` so `dist/robots.txt`, `dist/sitemap.xml`, and canonical/OG tags automatically use full `https://` URLs for Google Search Console:
+
+```bash
+VITE_SITE_URL=https://your-domain.com npm run build
+```
+
 ## Supported Static Hosts
 
 ### 1. Vercel

@@ -83,20 +83,94 @@ function RouteMetadataUpdater() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'UNO Clash — Classic 108-Card Strategy Game',
-      '/how-to-play': 'How to Play — UNO Clash',
-      '/rules': 'Official Rules — UNO Clash',
-      '/about': 'About — UNO Clash',
-      '/faq': 'FAQ — UNO Clash',
-      '/privacy': 'Privacy Policy — UNO Clash',
-      '/terms': 'Terms of Use — UNO Clash',
-      '/leaderboard': 'Local Leaderboard — UNO Clash',
-      '/achievements': 'Achievements — UNO Clash',
-      '/challenges': 'Daily Challenges — UNO Clash',
-      '/settings': 'Settings — UNO Clash',
+    const metaMap: Record<string, { title: string; description: string }> = {
+      '/': {
+        title: 'UNO Clash — Play Free UNO Card Game Online & Offline',
+        description:
+          'Play UNO Clash free online or offline! Classic 108-card UNO rules, smart AI bots, 2–8 player pass-and-play, and live online rooms.',
+      },
+      '/play': {
+        title: 'Play Free UNO Card Game Modes — UNO Clash',
+        description:
+          'Choose Quick Play, Single Player vs AI, Local Pass & Play, Online Room, Practice, or the 20-stage Interactive Tutorial.',
+      },
+      '/online': {
+        title: 'Play UNO Free Online with Friends — UNO Clash',
+        description:
+          'Create a private online UNO room with a 6-character code or join friends live from any browser.',
+      },
+      '/how-to-play': {
+        title: 'How to Play UNO — Rules & Card Guide | UNO Clash',
+        description:
+          'Learn how to play classic 108-card UNO: matching, Skip, Reverse, Draw Two, Wild Draw Four challenges, UNO calls, and scoring.',
+      },
+      '/rules': {
+        title: 'Official Classic UNO Rules & House Rules — UNO Clash',
+        description:
+          'Complete classic UNO rules, 500-point scoring, and optional custom house rules like Stacking, Seven-Zero, and Jump-In.',
+      },
+      '/about': {
+        title: 'About UNO Clash — Free Browser Card Game',
+        description:
+          'Learn about UNO Clash, a free, fast, offline-ready UNO-style card game for solo and multiplayer play.',
+      },
+      '/faq': {
+        title: 'UNO Clash FAQ — Frequently Asked Questions',
+        description:
+          'Answers about free UNO gameplay, online room codes, offline mode, rules, and local saves.',
+      },
+      '/privacy': {
+        title: 'Privacy Policy — UNO Clash',
+        description: 'Privacy policy for UNO Clash.',
+      },
+      '/terms': {
+        title: 'Terms of Use — UNO Clash',
+        description: 'Terms of use for UNO Clash.',
+      },
+      '/leaderboard': {
+        title: 'Leaderboard — UNO Clash',
+        description: 'View player rankings, win rates, points, and win streaks.',
+      },
+      '/achievements': {
+        title: 'Achievements — UNO Clash',
+        description: 'Track all 19 UNO Clash milestones and badges.',
+      },
+      '/challenges': {
+        title: 'Daily Challenges — UNO Clash',
+        description: 'Complete daily UNO Clash challenges and earn reward badges.',
+      },
+      '/settings': {
+        title: 'Settings — UNO Clash',
+        description: 'Customize themes, gameplay rules, audio, and language.',
+      },
     };
-    document.title = titles[pathname] ?? 'UNO Clash — Card Game';
+
+    const entry = metaMap[pathname];
+    document.title = entry?.title ?? 'UNO Clash — Play Free UNO Card Game';
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl && entry?.description) {
+      descEl.setAttribute('content', entry.description);
+    }
+
+    const isPrivateRoute =
+      pathname.startsWith('/game/') ||
+      pathname.startsWith('/continue') ||
+      pathname.startsWith('/saved-games') ||
+      pathname.startsWith('/profile') ||
+      pathname.startsWith('/history') ||
+      pathname.startsWith('/settings') ||
+      pathname.startsWith('/notifications');
+
+    const robotsEl = document.querySelector('meta[name="robots"]');
+    if (robotsEl) {
+      robotsEl.setAttribute('content', isPrivateRoute ? 'noindex, nofollow' : 'index, follow');
+    }
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl && typeof window !== 'undefined') {
+      canonicalEl.setAttribute('href', `${window.location.origin}${pathname}`);
+    }
   }, [pathname]);
 
   return null;

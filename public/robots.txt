@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /play
+Allow: /online
+Allow: /how-to-play
+Allow: /rules
+Allow: /about
+Allow: /faq
+Allow: /privacy
+Allow: /terms
 Disallow: /game/
 Disallow: /continue
 Disallow: /saved-games
