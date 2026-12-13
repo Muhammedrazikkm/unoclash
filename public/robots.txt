@@ -17,4 +17,4 @@ Disallow: /history
 Disallow: /settings
 Disallow: /notifications
 
-Sitemap: /sitemap.xml
+Sitemap: https://uno.nestmategroup.online/sitemap.xml

@@ -5,7 +5,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const base = process.env.VITE_BASE_PATH || '/';
-const siteUrl = (process.env.VITE_SITE_URL || '').replace(/\/+$/, '');
+const rawSiteUrl =
+  process.env.VITE_SITE_URL ||
+  process.env.URL ||
+  process.env.CF_PAGES_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : '');
+const siteUrl = rawSiteUrl.replace(/\/+$/, '');
 
 function seoSiteUrlPlugin(): Plugin {
   return {
